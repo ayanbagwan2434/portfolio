@@ -4,6 +4,7 @@ import { portfolioConfig } from '../config/portfolio';
 import {
   buildMailtoHref,
   filterProjects,
+  getSectionFromPathname,
   isKnownRoute,
   isValidPdfResponse,
   validateContactForm,
@@ -54,10 +55,18 @@ test('isValidPdfResponse rejects SPA HTML fallback and accepts application/pdf',
   assert.equal(isValidPdfResponse(200, 'application/pdf'), true);
 });
 
-test('isKnownRoute identifies root vs unknown paths for 404 handling', () => {
+test('isKnownRoute identifies root and section paths vs unknown paths for 404 handling', () => {
   assert.equal(isKnownRoute('/'), true);
   assert.equal(isKnownRoute('/index.html'), true);
+  assert.equal(isKnownRoute('/projects'), true);
+  assert.equal(isKnownRoute('/contact/'), true);
   assert.equal(isKnownRoute('/projects/unknown'), false);
+});
+
+test('getSectionFromPathname extracts section ID for section paths', () => {
+  assert.equal(getSectionFromPathname('/projects'), 'projects');
+  assert.equal(getSectionFromPathname('/about/'), 'about');
+  assert.equal(getSectionFromPathname('/'), null);
 });
 
 test('buildMailtoHref formats subject and body cleanly', () => {

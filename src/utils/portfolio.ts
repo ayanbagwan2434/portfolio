@@ -75,9 +75,31 @@ export function isValidPdfResponse(status: number, contentType: string | null): 
   return normalized.includes('application/pdf');
 }
 
+const KNOWN_SECTION_PATHS = new Set([
+  '/home',
+  '/about',
+  '/education',
+  '/skills',
+  '/projects',
+  '/resume',
+  '/contact',
+]);
+
 export function isKnownRoute(pathname: string): boolean {
-  const normalized = pathname.replace(/\/+$/, '') || '/';
-  return normalized === '/' || normalized === '/index.html';
+  const normalized = pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  return (
+    normalized === '/' ||
+    normalized === '/index.html' ||
+    KNOWN_SECTION_PATHS.has(normalized)
+  );
+}
+
+export function getSectionFromPathname(pathname: string): string | null {
+  const normalized = pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  if (KNOWN_SECTION_PATHS.has(normalized)) {
+    return normalized.slice(1);
+  }
+  return null;
 }
 
 export function buildMailtoHref(email: string, values: ContactFormValues): string {

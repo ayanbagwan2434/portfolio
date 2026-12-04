@@ -46,16 +46,12 @@ export const portfolioConfig = {
     university: 'REVA University, Bengaluru',
     universityShort: 'REVA University',
     expectedGraduation: '2029',
-    // Replace with your own photo path (e.g. '/profile.jpg' placed in /public)
-    profileImageUrl: '',
   },
 
   social: {
     githubUrl: 'https://github.com/ayanbagwan2434',
-    // Add your LinkedIn profile URL when ready (e.g. 'https://linkedin.com/in/your-handle')
-    linkedInUrl: '',
-    // Add your contact email when ready (e.g. 'you@example.com')
-    email: '',
+    linkedInUrl: 'https://www.linkedin.com/in/ayan-bagwan-060a25415',
+    email: 'ayanbagwan2434@gmail.com',
     // Optional: Add a Formspree or Web3Forms endpoint to enable live email delivery
     contactFormEndpoint: '',
   },

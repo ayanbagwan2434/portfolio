@@ -16,7 +16,7 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { ResumeSection } from './components/ResumeSection';
 import { SkillsSection } from './components/SkillsSection';
 import { portfolioConfig } from './config/portfolio';
-import { isKnownRoute, isValidPdfResponse } from './utils/portfolio';
+import { getSectionFromPathname, isKnownRoute, isValidPdfResponse } from './utils/portfolio';
 
 type ThemeMode = 'dark' | 'light';
 
@@ -58,6 +58,18 @@ export default function App() {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  useEffect(() => {
+    const sectionId = getSectionFromPathname(pathname);
+    if (!sectionId) return;
+    const timer = window.setTimeout(() => {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
 
   useEffect(() => {
     let active = true;
