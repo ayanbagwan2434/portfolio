@@ -30,15 +30,31 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
-    app.use((_req, res) => {
-      const indexPath = path.join(distDir, 'index.html');
-      if (fs.existsSync(indexPath)) {
-        res.sendFile(indexPath);
-      } else {
-        res.status(500).send('Production build missing. Run npm run build.');
+    const indexPath = path.join(distDir, 'index.html');
+
+    if (!fs.existsSync(indexPath)) {
+      try {
+        console.log('dist/index.html not found — building production bundle...');
+        const { build } = await import('vite');
+        await build({ root: __dirname });
+      } catch (buildErr) {
+        console.warn('Auto-build failed, falling back to Vite middleware:', buildErr);
       }
-    });
+    }
+
+    if (fs.existsSync(indexPath)) {
+      app.use(express.static(distDir));
+      app.use((_req, res) => {
+        res.sendFile(indexPath);
+      });
+    } else {
+      const { createServer: createViteServer } = await import('vite');
+      const vite = await createViteServer({
+        server: { middlewareMode: true, hmr: false },
+        appType: 'spa',
+      });
+      app.use(vite.middlewares);
+    }
   }
 
   app.listen(port, '0.0.0.0', () => {
