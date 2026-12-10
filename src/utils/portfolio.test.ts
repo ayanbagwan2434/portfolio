@@ -10,17 +10,17 @@ import {
   validateContactForm,
 } from './portfolio';
 
-test('filterProjects returns all 6 projects for "all"', () => {
+test('filterProjects returns all 7 projects for "all"', () => {
   const result = filterProjects(portfolioConfig.projects, 'all');
-  assert.equal(result.length, 6);
+  assert.equal(result.length, 7);
 });
 
-test('filterProjects returns only PharmaReturn and Subscription Expense Tracker for "featured"', () => {
+test('filterProjects returns ScholarFlow AI, PharmaReturn, and Subscription Expense Tracker for "featured"', () => {
   const result = filterProjects(portfolioConfig.projects, 'featured');
-  assert.equal(result.length, 2);
+  assert.equal(result.length, 3);
   assert.deepEqual(
     result.map((p) => p.title),
-    ['PharmaReturn', 'Subscription Expense Tracker']
+    ['ScholarFlow AI', 'PharmaReturn', 'Subscription Expense Tracker']
   );
 });
 

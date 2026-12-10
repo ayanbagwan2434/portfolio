@@ -11,6 +11,7 @@ export interface ProjectItem {
   featured?: boolean;
   category: 'systems' | 'ai-wellness' | 'fintech-productivity';
   imageUrl?: string;
+  galleryImages?: string[];
   visualVariant?: 'rpg' | 'ledger' | 'tasks';
   githubUrl?: string;
   liveDemoUrl?: string;
@@ -127,6 +128,31 @@ export const portfolioConfig = {
   ] satisfies SkillCategory[],
 
   projects: [
+    {
+      id: 'scholarflow-ai',
+      title: 'ScholarFlow AI',
+      shortLabel: 'Student Feedback Summariser',
+      description:
+        'An intelligent student support feedback platform built for higher education that transforms student opinions into actionable insights with real-time campus metrics.',
+      highlightsTitle: 'Platform Capabilities',
+      highlights: [
+        'AI-powered summarisation & executive briefs',
+        'Anonymous feedback with privacy separation',
+        'Sentiment analysis & urgency triage',
+        'Smart issue detection across campus',
+      ],
+      technologies: ['AI Summarisation', 'Sentiment Analysis', 'Web Platform', 'Vercel'],
+      featured: true,
+      category: 'ai-wellness',
+      imageUrl: '/assets/aistudio/Screenshot_2026-12-10_222417_314896e9.png',
+      galleryImages: [
+        '/assets/aistudio/Screenshot_2026-12-10_222417_314896e9.png',
+        '/assets/aistudio/Screenshot_2026-12-10_222426_d13e3863.png',
+        '/assets/aistudio/Screenshot_2026-12-10_222409_6ea0d858.png',
+      ],
+      githubUrl: '',
+      liveDemoUrl: 'https://supportfeedback.vercel.app',
+    },
     {
       id: 'pharmareturn',
       title: 'PharmaReturn',

@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { ArrowUpRight, Github, Globe, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Github, Globe, X } from 'lucide-react';
 import type { ProjectItem } from '../config/portfolio';
 import { ProjectVisual } from './ProjectVisual';
 
@@ -9,6 +9,12 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    setActiveSlide(0);
+  }, [project?.id]);
+
   useEffect(() => {
     if (!project) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -24,6 +30,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   const hasGithub = Boolean(project.githubUrl?.trim());
   const hasDemo = Boolean(project.liveDemoUrl?.trim());
+  const gallery = project.galleryImages && project.galleryImages.length > 0 ? project.galleryImages : null;
 
   return (
     <div
@@ -46,7 +53,47 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           <X className="w-4 h-4" />
         </button>
 
-        <ProjectVisual project={project} />
+        {gallery ? (
+          <div className="relative bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800/80">
+            <div className="aspect-[16/9] w-full overflow-hidden bg-zinc-950 flex items-center justify-center">
+              <img
+                src={gallery[activeSlide]}
+                alt={`${project.title} screenshot ${activeSlide + 1} of ${gallery.length}`}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-contain"
+              />
+            </div>
+            {gallery.length > 1 && (
+              <div className="flex items-center justify-between px-4 py-2.5 bg-zinc-950/90 border-t border-zinc-800 text-xs text-zinc-300">
+                <span className="font-mono-tabular">
+                  Screenshot {activeSlide + 1} / {gallery.length}
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    aria-label="Previous screenshot"
+                    onClick={() =>
+                      setActiveSlide((prev) => (prev - 1 + gallery.length) % gallery.length)
+                    }
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-zinc-700 hover:bg-zinc-800 transition-colors"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next screenshot"
+                    onClick={() => setActiveSlide((prev) => (prev + 1) % gallery.length)}
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-zinc-700 hover:bg-zinc-800 transition-colors"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        ) : (
+          <ProjectVisual project={project} />
+        )}
 
         <div className="p-6 sm:p-8 space-y-6">
           <div className="space-y-2">
