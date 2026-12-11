@@ -1,4 +1,4 @@
-import { useMemo, useState, type MouseEvent } from 'react';
+import { useMemo, useState } from 'react';
 import { ArrowUpRight, Github, Globe, Maximize2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { portfolioConfig, type ProjectFilterKey, type ProjectItem } from '../config/portfolio';
@@ -19,63 +19,37 @@ interface ProjectCardProps {
 }
 
 function ProjectCard({ project, onSelect }: ProjectCardProps) {
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
-
-  const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    setTilt({
-      rotateX: Number((-y * 4).toFixed(2)),
-      rotateY: Number((x * 4).toFixed(2)),
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setTilt({ rotateX: 0, rotateY: 0 });
-  };
-
   const hasGithub = Boolean(project.githubUrl?.trim());
   const hasDemo = Boolean(project.liveDemoUrl?.trim());
 
   return (
-    <article
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        transform: `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
-        transition: 'transform 180ms cubic-bezier(0.16, 1, 0.3, 1)',
-      }}
-      className="group flex flex-col rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 overflow-hidden hover:border-zinc-300 dark:hover:border-zinc-700"
-    >
+    <article className="group flex flex-col rounded-2xl border border-[#E4D9C8] dark:border-[#2E2720] bg-[#FFFDF9] dark:bg-[#1B1712] overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-[#C9B8A0] dark:hover:border-[#493D31] shadow-[0_10px_30px_-18px_rgba(31,26,21,0.1)] hover:shadow-[0_20px_42px_-20px_rgba(31,26,21,0.18)]">
       <ProjectVisual project={project} />
 
       <div className="flex-1 p-6 flex flex-col justify-between space-y-5">
         <div className="space-y-3">
-          {/* Unboxed editorial metadata row (Zero-Pill Discipline) */}
-          <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#7B6E60] dark:text-[#988B7D]">
             <span>{project.shortLabel}</span>
             {project.featured && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="font-semibold text-blue-600 dark:text-blue-400">Featured</span>
+                <span className="font-semibold text-[#B4532A] dark:text-[#D97B48]">Featured</span>
               </>
             )}
           </div>
 
-          <h3 className="font-display text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+          <h3 className="font-display text-xl font-semibold tracking-tight text-[#1F1A15] dark:text-[#F5EFE6]">
             {project.title}
           </h3>
 
-          <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+          <p className="text-sm leading-relaxed text-[#5C5044] dark:text-[#B4A798]">
             {project.description}
           </p>
 
-          <ul className="pt-2 space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400">
+          <ul className="pt-1.5 space-y-1.5 text-xs text-[#6A5E52] dark:text-[#A89B8C]">
             {project.highlights.slice(0, 3).map((point) => (
               <li key={point} className="flex items-start gap-2">
-                <span aria-hidden="true" className="text-blue-600 dark:text-blue-400">
+                <span aria-hidden="true" className="text-[#B4532A] dark:text-[#D97B48]">
                   —
                 </span>
                 <span>{point}</span>
@@ -84,8 +58,8 @@ function ProjectCard({ project, onSelect }: ProjectCardProps) {
           </ul>
         </div>
 
-        <div className="space-y-4 pt-4 border-t border-zinc-200 dark:border-zinc-800/80">
-          <p className="text-xs font-mono-tabular text-zinc-500 dark:text-zinc-400">
+        <div className="space-y-4 pt-4 border-t border-[#EFE6D8] dark:border-[#2B241D]">
+          <p className="text-xs font-mono-tabular text-[#7B6E60] dark:text-[#988B7D]">
             {project.technologies.join(' · ')}
           </p>
 
@@ -93,7 +67,7 @@ function ProjectCard({ project, onSelect }: ProjectCardProps) {
             <button
               type="button"
               onClick={() => onSelect(project)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-white text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full bg-[#1F1A15] hover:bg-[#B4532A] dark:bg-[#F5EFE6] dark:hover:bg-[#D97B48] text-[#FBF7F0] dark:text-[#14110E] text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B4532A]"
             >
               <Maximize2 className="w-3.5 h-3.5" />
               <span>View Details</span>
@@ -104,7 +78,7 @@ function ProjectCard({ project, onSelect }: ProjectCardProps) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full border border-[#D8CBB8] dark:border-[#3A3026] text-xs font-medium text-[#3D342C] dark:text-[#E5DCD0] hover:bg-[#F4EDE2] dark:hover:bg-[#251F19] transition-colors whitespace-nowrap shrink-0"
               >
                 <Github className="w-3.5 h-3.5" />
                 <span>GitHub</span>
@@ -117,7 +91,7 @@ function ProjectCard({ project, onSelect }: ProjectCardProps) {
                 href={project.liveDemoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-blue-600/30 text-blue-600 dark:text-blue-400 hover:bg-blue-600/10 text-xs font-medium transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full border border-[#B4532A]/40 dark:border-[#D97B48]/40 text-[#B4532A] dark:text-[#D97B48] hover:bg-[#B4532A]/10 text-xs font-medium transition-colors whitespace-nowrap shrink-0"
               >
                 <Globe className="w-3.5 h-3.5" />
                 <span>Live Demo</span>
@@ -127,7 +101,7 @@ function ProjectCard({ project, onSelect }: ProjectCardProps) {
               <button
                 type="button"
                 onClick={() => onSelect(project)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full border border-[#E7DDD0] dark:border-[#2E2720] text-xs font-medium text-[#7B6E60] dark:text-[#988B7D] hover:text-[#1F1A15] dark:hover:text-[#F5EFE6] hover:border-[#CBBBA4] dark:hover:border-[#493D31] transition-colors whitespace-nowrap shrink-0"
               >
                 <Globe className="w-3.5 h-3.5" />
                 <span>Demo Pending</span>
@@ -152,7 +126,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="py-20 lg:py-24 border-b border-zinc-200 dark:border-zinc-800/80 bg-zinc-100/50 dark:bg-zinc-950/40"
+      className="py-20 lg:py-28 border-b border-[#E7DDD0] dark:border-[#2E2720] bg-[#F4EDE2]/65 dark:bg-[#181410]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -163,17 +137,17 @@ export function ProjectsSection() {
           className="space-y-10"
         >
           <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6">
-            <div className="max-w-xl space-y-2">
-              <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
-                Selected Work
+            <div className="max-w-xl space-y-2.5">
+              <p className="font-mono-tabular text-[11px] uppercase tracking-[0.16em] text-[#B4532A] dark:text-[#D97B48]">
+                04 · Selected Work
               </p>
               <h2
-                className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50"
+                className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#1F1A15] dark:text-[#F5EFE6]"
                 style={{ textWrap: 'balance' }}
               >
                 Featured Projects
               </h2>
-              <p className="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <p className="text-base text-[#6A5E52] dark:text-[#A89B8C] leading-relaxed">
                 Product concepts and practical applications spanning healthcare logistics, financial
                 tracking, AI-assisted wellness, and productivity.
               </p>
@@ -183,7 +157,7 @@ export function ProjectsSection() {
             <div
               role="tablist"
               aria-label="Filter projects by category"
-              className="inline-flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 self-start shrink-0"
+              className="inline-flex flex-wrap sm:flex-nowrap items-center gap-1 p-1.5 rounded-full border border-[#DFD2C0] dark:border-[#322921] bg-[#EBE1D2] dark:bg-[#221C16] self-start shrink-0"
             >
               {FILTER_TABS.map((tab) => {
                 const isActive = activeFilter === tab.key;
@@ -194,10 +168,10 @@ export function ProjectsSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveFilter(tab.key)}
-                    className={`px-3 py-2 min-h-[40px] rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-600 ${
+                    className={`px-3.5 py-2 min-h-[38px] rounded-full text-xs font-medium transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#B4532A] ${
                       isActive
-                        ? 'bg-blue-600 text-white shadow-sm'
-                        : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100'
+                        ? 'bg-[#FFFDF9] dark:bg-[#F5EFE6] text-[#1F1A15] dark:text-[#14110E] shadow-[0_1px_4px_rgba(31,26,21,0.12)]'
+                        : 'text-[#6A5E52] dark:text-[#A89B8C] hover:text-[#1F1A15] dark:hover:text-[#F5EFE6]'
                     }`}
                   >
                     {tab.label}

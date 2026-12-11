@@ -21,12 +21,12 @@ import { getSectionFromPathname, isKnownRoute, isValidPdfResponse } from './util
 type ThemeMode = 'dark' | 'light';
 
 function getInitialTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'dark';
+  if (typeof window === 'undefined') return 'light';
   try {
     const saved = window.localStorage.getItem('portfolio-theme');
-    return saved === 'light' ? 'light' : 'dark';
+    return saved === 'dark' ? 'dark' : 'light';
   } catch {
-    return 'dark';
+    return 'light';
   }
 }
 
@@ -113,14 +113,18 @@ export default function App() {
       {!isFound ? (
         <NotFoundPage onReturnHome={handleReturnHome} />
       ) : (
-        <div className="min-h-screen flex flex-col bg-zinc-50 text-zinc-900 dark:bg-[#09090B] dark:text-zinc-100">
+        <div className="relative min-h-screen flex flex-col bg-[#FBF7F0] text-[#1F1A15] dark:bg-[#14110E] dark:text-[#F5EFE6]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-0 paper-grain opacity-[0.03] dark:opacity-[0.04]"
+          />
           <Navbar
             theme={theme}
             onToggleTheme={handleToggleTheme}
             onNavigateSection={handleNavigateSection}
           />
 
-          <main className="flex-1">
+          <main className="relative z-10 flex-1">
             <HeroSection
               theme={theme}
               onToggleTheme={handleToggleTheme}

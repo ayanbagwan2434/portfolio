@@ -35,7 +35,7 @@ export function ResumeSection({ resumeAvailable }: ResumeSectionProps) {
   return (
     <section
       id="resume"
-      className="py-20 lg:py-24 border-b border-zinc-200 dark:border-zinc-800/80"
+      className="py-20 lg:py-28 border-b border-[#E7DDD0] dark:border-[#2E2720]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -43,18 +43,20 @@ export function ResumeSection({ resumeAvailable }: ResumeSectionProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-8 sm:p-10 lg:p-12"
+          className="rounded-3xl border border-[#DFD2C0] dark:border-[#322921] bg-[#FFFDF9] dark:bg-[#1B1712] p-8 sm:p-10 lg:p-14 shadow-[0_18px_42px_-24px_rgba(31,26,21,0.14)]"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
-              <p className="text-xs font-medium text-blue-600 dark:text-blue-400">Resume</p>
+              <p className="font-mono-tabular text-[11px] uppercase tracking-[0.16em] text-[#B4532A] dark:text-[#D97B48]">
+                05 · Curriculum Vitae
+              </p>
               <h2
-                className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50"
+                className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#1F1A15] dark:text-[#F5EFE6]"
                 style={{ textWrap: 'balance' }}
               >
                 {portfolioConfig.resume.heading}
               </h2>
-              <p className="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
+              <p className="text-base text-[#6A5E52] dark:text-[#A89B8C] leading-relaxed max-w-xl">
                 {portfolioConfig.resume.description}
               </p>
             </div>
@@ -63,7 +65,7 @@ export function ResumeSection({ resumeAvailable }: ResumeSectionProps) {
               <button
                 type="button"
                 onClick={handleDownload}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-full bg-[#1F1A15] hover:bg-[#B4532A] dark:bg-[#F5EFE6] dark:hover:bg-[#D97B48] text-[#FBF7F0] dark:text-[#14110E] text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 shadow-[0_6px_18px_-6px_rgba(31,26,21,0.28)] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B4532A]"
               >
                 <Download className="w-4 h-4" />
                 <span>Download Resume</span>
@@ -72,9 +74,9 @@ export function ResumeSection({ resumeAvailable }: ResumeSectionProps) {
               <button
                 type="button"
                 onClick={handleView}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-lg border border-zinc-300 dark:border-zinc-700 bg-transparent hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-900 dark:text-zinc-100 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-full border border-[#D8CBB8] dark:border-[#3A3026] bg-[#FBF7F0] dark:bg-[#231D17] hover:border-[#B4532A] dark:hover:border-[#D97B48] text-[#1F1A15] dark:text-[#F5EFE6] text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B4532A]"
               >
-                <Eye className="w-4 h-4" />
+                <Eye className="w-4 h-4 text-[#B4532A] dark:text-[#D97B48]" />
                 <span>View Resume</span>
               </button>
             </div>
@@ -84,14 +86,14 @@ export function ResumeSection({ resumeAvailable }: ResumeSectionProps) {
           {resumeAvailable === false && (
             <div
               data-testid="resume-placeholder"
-              className={`mt-8 rounded-xl border p-5 transition-colors ${
+              className={`mt-8 rounded-2xl border p-5 transition-colors ${
                 showInstructions
-                  ? 'border-blue-500/60 bg-blue-50/60 dark:bg-blue-950/20'
-                  : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/60'
+                  ? 'border-[#B4532A]/50 bg-[#FBF1E9] dark:bg-[#2A1D16]'
+                  : 'border-[#E7DDD0] dark:border-[#2E2720] bg-[#FBF7F0] dark:bg-[#14110E]'
               }`}
             >
               <div className="flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0 mt-0.5">
+                <div className="w-9 h-9 rounded-full border border-[#E4D9C8] dark:border-[#342B22] bg-[#FFFDF9] dark:bg-[#1E1914] flex items-center justify-center text-[#B4532A] dark:text-[#D97B48] shrink-0 mt-0.5">
                   {showInstructions ? (
                     <Info className="w-4 h-4" />
                   ) : (
@@ -99,20 +101,20 @@ export function ResumeSection({ resumeAvailable }: ResumeSectionProps) {
                   )}
                 </div>
                 <div className="space-y-2 text-sm">
-                  <p className="font-semibold text-zinc-900 dark:text-zinc-100">
+                  <p className="font-semibold text-[#1F1A15] dark:text-[#F5EFE6]">
                     Resume PDF not added yet ({portfolioConfig.resume.pdfPath})
                   </p>
-                  <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  <p className="text-[#6A5E52] dark:text-[#A89B8C] leading-relaxed">
                     To enable direct PDF viewing and downloads, place your resume file at{' '}
-                    <code className="font-mono-tabular px-1.5 py-0.5 rounded bg-zinc-200/70 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-200 text-xs">
+                    <code className="font-mono-tabular px-1.5 py-0.5 rounded bg-[#EFE6D8] dark:bg-[#2B241D] text-[#1F1A15] dark:text-[#F5EFE6] text-xs">
                       public/resume.pdf
                     </code>{' '}
                     or update{' '}
-                    <code className="font-mono-tabular px-1.5 py-0.5 rounded bg-zinc-200/70 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-200 text-xs">
+                    <code className="font-mono-tabular px-1.5 py-0.5 rounded bg-[#EFE6D8] dark:bg-[#2B241D] text-[#1F1A15] dark:text-[#F5EFE6] text-xs">
                       resume.pdfPath
                     </code>{' '}
                     in{' '}
-                    <code className="font-mono-tabular px-1.5 py-0.5 rounded bg-zinc-200/70 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-200 text-xs">
+                    <code className="font-mono-tabular px-1.5 py-0.5 rounded bg-[#EFE6D8] dark:bg-[#2B241D] text-[#1F1A15] dark:text-[#F5EFE6] text-xs">
                       src/config/portfolio.ts
                     </code>
                     .
@@ -130,22 +132,22 @@ export function ResumeSection({ resumeAvailable }: ResumeSectionProps) {
           role="dialog"
           aria-modal="true"
           aria-label="Resume PDF Preview"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1F1A15]/75 backdrop-blur-sm"
           onClick={() => setViewerOpen(false)}
         >
           <div
-            className="relative w-full max-w-4xl h-[85vh] rounded-2xl border border-zinc-800 bg-zinc-950 overflow-hidden flex flex-col"
+            className="relative w-full max-w-4xl h-[85vh] rounded-2xl border border-[#3E342A] bg-[#191511] overflow-hidden flex flex-col shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-zinc-800">
-              <span className="text-sm font-medium text-zinc-100">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#2E2720]">
+              <span className="font-display text-sm font-medium text-[#F5EFE6]">
                 Ayan Bagawan — Resume
               </span>
               <button
                 type="button"
                 onClick={() => setViewerOpen(false)}
                 aria-label="Close resume viewer"
-                className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-zinc-300 hover:bg-zinc-800 transition-colors"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full text-[#DFD4C5] hover:bg-[#2B241D] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
